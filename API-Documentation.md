@@ -145,3 +145,247 @@
   }
 ]
 ```
+
+# Goals API Endpoints Documentation
+
+## Create a Goal
+
+**Endpoint**: `POST /api/goals`
+
+**Description**: Create a new goal.
+
+**Request Body**:
+```json
+{
+  "user_id": "int",
+  "goal_name": "string",
+  "goal_number": "int",
+  "goal_type": "enum",
+  "goal_value": "decimal",
+  "target_date": "date",
+  "status": "enum"
+}
+
+```
+
+Response: `201 Created` Response Body:
+
+JSON
+
+```
+{
+  "id": "int",
+  "user_id": "int",
+  "goal_name": "string",
+  "goal_number": "int",
+  "goal_type": "enum",
+  "goal_value": "decimal",
+  "target_date": "date",
+  "status": "enum",
+  "created_at": "datetime",
+  "updated_at": "datetime"
+}
+
+```
+
+
+Read a Goal
+-----------
+
+Endpoint: `GET /api/goals/{id}`
+
+Description: Retrieve a goal by ID.
+
+Response: `200 OK` Response Body:
+
+JSON
+
+```
+{
+  "id": "int",
+  "user_id": "int",
+  "goal_name": "string",
+  "goal_number": "int",
+  "goal_type": "enum",
+  "goal_value": "decimal",
+  "target_date": "date",
+  "status": "enum",
+  "created_at": "datetime",
+  "updated_at": "datetime"
+}
+
+```
+
+
+Update a Goal
+-------------
+
+Endpoint: `PUT /api/goals/{id}`
+
+Description: Update an existing goal.
+
+Request Body:
+
+JSON
+
+```
+{
+  "goal_name": "string",
+  "goal_number": "int",
+  "goal_type": "enum",
+  "goal_value": "decimal",
+  "target_date": "date",
+  "status": "enum"
+}
+
+```
+
+
+Response: `200 OK`
+
+Delete a Goal
+-------------
+
+Endpoint: `DELETE /api/goals/{id}`
+
+Description: Delete a goal by ID.
+
+Response: `204 No Content`
+
+List All Goals
+--------------
+
+Endpoint: `GET /api/goals`
+
+Description: Retrieve a list of all goals.
+
+Response: `200 OK` Response Body:
+
+JSON
+
+```
+[
+  {
+    "id": "int",
+    "user_id": "int",
+    "goal_name": "string",
+    "goal_number": "int",
+    "goal_type": "enum",
+    "goal_value": "decimal",
+    "target_date": "date",
+    "status": "enum",
+    "created_at": "datetime",
+    "updated_at": "datetime"
+  },
+  ...
+]
+```
+
+# SaleDetails API Documentation
+
+## Base URL
+`/api/saledetails`
+
+## Endpoints
+
+### Create a SaleDetail
+- **POST** `/`
+  - **Description**: Create a new sale detail record.
+  - **Request Body**:
+    ```json
+    {
+      "lead_id": int,
+      "account_number": "string",
+      "agreement_length": "string",
+      "plan_type": "Basic | Pro | Premium",
+      "initial_price": decimal,
+      "price_per_treatment": decimal,
+      "autopay": boolean,
+      "ach": boolean,
+      "service_date": "YYYY-MM-DD",
+      "serviced": "yes | no | pending"
+    }
+    ```
+  - **Response**: `201 Created` with the created sale detail object.
+
+### Read SaleDetails
+- **GET** `/`
+  - **Description**: Retrieve a list of all sale detail records.
+  - **Response**: `200 OK` with an array of sale detail objects.
+
+### Read a SaleDetail
+- **GET** `/{id}`
+  - **Description**: Retrieve a specific sale detail record by ID.
+  - **Response**: `200 OK` with the requested sale detail object.
+
+### Update a SaleDetail
+- **PUT** `/{id}`
+  - **Description**: Update an existing sale detail record.
+  - **Request Body**:
+    ```json
+    {
+      "lead_id": int,
+      "account_number": "string",
+      "agreement_length": "string",
+      "plan_type": "Basic | Pro | Premium",
+      "initial_price": decimal,
+      "price_per_treatment": decimal,
+      "autopay": boolean,
+      "ach": boolean,
+      "service_date": "YYYY-MM-DD",
+      "serviced": "yes | no | pending"
+    }
+    ```
+  - **Response**: `200 OK` with the updated sale detail object.
+
+### Delete a SaleDetail
+- **DELETE** `/{id}`
+  - **Description**: Delete a specific sale detail record by ID.
+  - **Response**: `204 No Content` upon successful deletion.
+
+
+# Team API Documentation
+
+## Base URL
+`/api/team`
+
+## Endpoints
+
+### Create a Team
+- **POST** `/`
+  - **Description**: Create a new team record.
+  - **Request Body**:
+    ```json
+    {
+      "team_name": "string",
+      "user_id": int
+    }
+    ```
+  - **Response**: `201 Created` with the created team object.
+
+### Read Teams
+- **GET** `/`
+  - **Description**: Retrieve a list of all team records.
+  - **Response**: `200 OK` with an array of team objects.
+
+### Read a Team
+- **GET** `/{id}`
+  - **Description**: Retrieve a specific team record by ID.
+  - **Response**: `200 OK` with the requested team object.
+
+### Update a Team
+- **PUT** `/{id}`
+  - **Description**: Update an existing team record.
+  - **Request Body**:
+    ```json
+    {
+      "team_name": "string",
+      "user_id": int
+    }
+    ```
+  - **Response**: `200 OK` with the updated team object.
+
+### Delete a Team
+- **DELETE** `/{id}`
+  - **Description**: Delete a specific team record by ID.
+  - **Response**: `204 No Content` upon successful deletion.
