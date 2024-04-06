@@ -344,48 +344,72 @@ JSON
   - **Response**: `204 No Content` upon successful deletion.
 
 
-# Team API Documentation
+# Teams and Team Members API Documentation
 
 ## Base URL
-`/api/team`
+`/api`
 
-## Endpoints
+## Teams Endpoints
 
 ### Create a Team
-- **POST** `/`
-  - **Description**: Create a new team record.
+- **POST** `/teams`
+  - **Description**: Create a new team.
   - **Request Body**:
     ```json
     {
       "team_name": "string",
-      "user_id": int
+      "manager_id": int
     }
     ```
   - **Response**: `201 Created` with the created team object.
 
 ### Read Teams
-- **GET** `/`
-  - **Description**: Retrieve a list of all team records.
+- **GET** `/teams`
+  - **Description**: Retrieve a list of all teams.
   - **Response**: `200 OK` with an array of team objects.
 
 ### Read a Team
-- **GET** `/{id}`
-  - **Description**: Retrieve a specific team record by ID.
+- **GET** `/teams/{id}`
+  - **Description**: Retrieve a specific team by ID.
   - **Response**: `200 OK` with the requested team object.
 
 ### Update a Team
-- **PUT** `/{id}`
-  - **Description**: Update an existing team record.
+- **PUT** `/teams/{id}`
+  - **Description**: Update an existing team.
   - **Request Body**:
     ```json
     {
       "team_name": "string",
-      "user_id": int
+      "manager_id": int
     }
     ```
   - **Response**: `200 OK` with the updated team object.
 
 ### Delete a Team
-- **DELETE** `/{id}`
-  - **Description**: Delete a specific team record by ID.
+- **DELETE** `/teams/{id}`
+  - **Description**: Delete a specific team by ID.
+  - **Response**: `204 No Content` upon successful deletion.
+
+## Team Members Endpoints
+
+### Add a Team Member
+- **POST** `/team-members`
+  - **Description**: Add a new member to a team.
+  - **Request Body**:
+    ```json
+    {
+      "team_id": int,
+      "user_id": int
+    }
+    ```
+  - **Response**: `201 Created` with the created team member object.
+
+### Read Team Members
+- **GET** `/team-members`
+  - **Description**: Retrieve a list of all team members.
+  - **Response**: `200 OK` with an array of team member objects.
+
+### Delete a Team Member
+- **DELETE** `/team-members/{id}`
+  - **Description**: Remove a member from a team.
   - **Response**: `204 No Content` upon successful deletion.
