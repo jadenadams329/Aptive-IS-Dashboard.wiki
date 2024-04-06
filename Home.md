@@ -2,7 +2,7 @@ Features:
 
 Transfer Lead
 
-Sales Detail (Web socket)
+Sale Details
 
 Team Management
 
