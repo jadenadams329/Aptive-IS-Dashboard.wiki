@@ -42,7 +42,7 @@
 }
 ```
 
-# Read a Transferred Lead
+## Read a Transferred Lead
 
 **Endpoint:** `GET /api/leads/{id}`
 
@@ -68,7 +68,7 @@
 }
 ```
 
-# Update a Transferred Lead
+## Update a Transferred Lead
 
 **Endpoint:** `PUT /api/leads/{id}`
 
@@ -110,7 +110,7 @@
 }
 ```
 
-# Delete a Transferred Lead
+## Delete a Transferred Lead
 
 **Endpoint:** `DELETE /api/leads/{id}`
 
@@ -118,7 +118,7 @@
 
 **Response:** `204 No Content`
 
-# List All Transferred Leads
+## List All Transferred Leads
 
 **Endpoint:** `GET /api/transferredleads`
 
