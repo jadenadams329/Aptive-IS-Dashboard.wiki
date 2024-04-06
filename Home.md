@@ -1,1 +1,6 @@
-Welcome to the Aptive-IS-Dashboard wiki!
+Features:
+
+Transfer Lead
+Sales Detail (Web socket)
+Team Management
+Goals
